@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,HttpResponseRedirect
 from system.models import*
 def register(request):
 	msg=""
@@ -7,7 +7,7 @@ def register(request):
 		d.fullname=request.POST["fullname"]
 		d.contactnumber=request.POST["contactnumber"]
 		d.address=request.POST["address"]
-		d.gender=request.POST["gender"]
+		d.gender=request.POST.get("gender","None")
 		d.dateofbirth=request.POST["dateofbirth"]
 		d.qualification=request.POST["qualification"]
 		d.username=request.POST["username"]
